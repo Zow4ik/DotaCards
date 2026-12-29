@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { BannedTray } from '../components/BannedTray';
 import { BoardToolbar } from '../components/BoardToolbar';
 import { DotaCard } from '../components/DotaCard';
 import { EmptyState } from '../components/EmptyState';
@@ -11,7 +10,7 @@ import { ATTR_BADGE, ATTR_FILTERS, type AttrFilter } from '../lib/attrs';
 import { imgUrl } from '../lib/cdn';
 
 export function HeroesPage() {
-  const { banned, toggleBan, unban, clearBans } = useBans('heroes', HERO_IDS);
+  const { banned, toggleBan, clearBans } = useBans('heroes', HERO_IDS);
   const [query, setQuery] = useState('');
   const [attr, setAttr] = useState<AttrFilter>('all');
 
@@ -23,14 +22,6 @@ export function HeroesPage() {
         (!q || hero.localized_name.toLowerCase().includes(q)),
     );
   }, [query, attr]);
-
-  const bannedCards = useMemo(
-    () =>
-      heroes
-        .filter((hero) => banned.has(hero.name))
-        .map((hero) => ({ id: hero.name, title: hero.localized_name, image: imgUrl(hero.img) })),
-    [banned],
-  );
 
   return (
     <div className="page">
@@ -55,12 +46,12 @@ export function HeroesPage() {
           />
         }
       />
-      <BannedTray items={bannedCards} onUnban={unban} onClear={clearBans} />
       {filtered.length > 0 ? (
         <div className="grid">
           {filtered.map((hero) => (
             <DotaCard
               key={hero.name}
+              id={hero.name}
               title={hero.localized_name}
               subtitle={hero.roles.slice(0, 3).join(' · ')}
               image={imgUrl(hero.img)}
@@ -69,7 +60,7 @@ export function HeroesPage() {
               badge={ATTR_BADGE[hero.attr]}
               badgeTone={hero.attr}
               banned={banned.has(hero.name)}
-              onToggle={() => toggleBan(hero.name)}
+              onToggle={toggleBan}
             />
           ))}
         </div>

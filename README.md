@@ -6,8 +6,8 @@
 
 - **3 страницы** — `Heroes` (128 героев), `Skills` (756 способностей героев), `Items` (207 предметов магазина).
 - **Бан по клику** — карточка становится серой, получает красную печать `BANNED`; повторный клик снимает бан.
-- **Жёлтый трэй «Banned»** — как стопка забаненных карт в настольной игре: список забаненных чипсов, клик по чипсу снимает бан, `Clear all` сбрасывает всё.
 - **Статистика** — всего карт / забанено / доступно.
+- **Быстро** — карточки мемоизированы (`React.memo`), при бане перерисовывается только нажатая карточка; вёрстка не дёргается.
 - **Поиск и фильтры**:
   - герои — по имени и атрибуту (Strength / Agility / Intelligence / Universal);
   - скиллы — по названию способности или герою + фильтр по атрибуту героя;
@@ -65,7 +65,7 @@ src/
   index.css               # вся тема
   lib/                    # cdn.ts, attrs.ts
   hooks/useBans.ts        # баны + localStorage + синхронизация вкладок
-  components/             # DotaCard, BannedTray, BoardToolbar, FilterChips, ...
+  components/             # DotaCard, BoardToolbar, FilterChips, ...
   pages/                  # HeroesPage, SkillsPage, ItemsPage
 scripts/                  # fetch-data.mjs, build-data.mjs
 public/favicon.svg

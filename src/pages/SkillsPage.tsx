@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { BannedTray } from '../components/BannedTray';
 import { BoardToolbar } from '../components/BoardToolbar';
 import { DotaCard } from '../components/DotaCard';
 import { EmptyState } from '../components/EmptyState';
@@ -11,7 +10,7 @@ import { ATTR_BADGE, ATTR_FILTERS, type AttrFilter } from '../lib/attrs';
 import { heroIconUrl, imgUrl } from '../lib/cdn';
 
 export function SkillsPage() {
-  const { banned, toggleBan, unban, clearBans } = useBans('skills', ABILITY_IDS);
+  const { banned, toggleBan, clearBans } = useBans('skills', ABILITY_IDS);
   const [query, setQuery] = useState('');
   const [attr, setAttr] = useState<AttrFilter>('all');
 
@@ -25,14 +24,6 @@ export function SkillsPage() {
           ability.heroName.toLowerCase().includes(q)),
     );
   }, [query, attr]);
-
-  const bannedCards = useMemo(
-    () =>
-      abilities
-        .filter((ability) => banned.has(ability.key))
-        .map((ability) => ({ id: ability.key, title: ability.name, image: imgUrl(ability.img) })),
-    [banned],
-  );
 
   return (
     <div className="page">
@@ -57,31 +48,22 @@ export function SkillsPage() {
           />
         }
       />
-      <BannedTray items={bannedCards} onUnban={unban} onClear={clearBans} />
       {filtered.length > 0 ? (
         <div className="grid grid--dense">
           {filtered.map((ability) => (
             <DotaCard
               key={ability.key}
+              id={ability.key}
               title={ability.name}
-              subtitle={
-                <>
-                  <img
-                    className="hero-mini"
-                    src={heroIconUrl(ability.hero)}
-                    alt=""
-                    loading="lazy"
-                  />
-                  {ability.heroName}
-                </>
-              }
+              subtitle={ability.heroName}
+              icon={heroIconUrl(ability.hero)}
               image={imgUrl(ability.img)}
               imageAlt={ability.name}
               variant="ability"
               badge={ATTR_BADGE[ability.heroAttr]}
               badgeTone={ability.heroAttr}
               banned={banned.has(ability.key)}
-              onToggle={() => toggleBan(ability.key)}
+              onToggle={toggleBan}
             />
           ))}
         </div>

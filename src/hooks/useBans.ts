@@ -54,16 +54,7 @@ export function useBans(storageKey: string, allIds: readonly string[]) {
     });
   }, []);
 
-  const unban = useCallback((id: string) => {
-    setBanned((previous) => {
-      if (!previous.has(id)) return previous;
-      const next = new Set(previous);
-      next.delete(id);
-      return next;
-    });
-  }, []);
-
   const clearBans = useCallback(() => setBanned(new Set()), []);
 
-  return { banned, toggleBan, unban, clearBans };
+  return { banned, toggleBan, clearBans };
 }

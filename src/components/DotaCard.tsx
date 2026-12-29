@@ -1,15 +1,18 @@
-import { useState, type ReactNode } from 'react';
+import { memo, useState } from 'react';
 
 interface DotaCardProps {
+  id: string;
   title: string;
-  subtitle?: ReactNode;
+  subtitle?: string;
+  /** Small hero icon shown before the subtitle (used on the Skills board). */
+  icon?: string;
   image: string;
   imageAlt: string;
   variant: 'hero' | 'ability' | 'item';
-  badge?: ReactNode;
+  badge?: string;
   badgeTone?: string;
   banned: boolean;
-  onToggle: () => void;
+  onToggle: (id: string) => void;
 }
 
 function CardImage({ src, alt }: { src: string; alt: string }) {
@@ -35,9 +38,15 @@ function CardImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-export function DotaCard({
+/**
+ * Memoized on purpose: only the card that was actually banned/unbanned
+ * re-renders on click. All props are primitives, so React.memo is effective.
+ */
+export const DotaCard = memo(function DotaCard({
+  id,
   title,
   subtitle,
+  icon,
   image,
   imageAlt,
   variant,
@@ -46,25 +55,32 @@ export function DotaCard({
   banned,
   onToggle,
 }: DotaCardProps) {
+  const hasSubtitle = subtitle !== undefined || icon !== undefined;
+
   return (
     <button
       type="button"
       className={`card card--${variant}${banned ? ' is-banned' : ''}`}
       aria-pressed={banned}
       aria-label={`${title} — ${banned ? 'banned, click to unban' : 'click to ban'}`}
-      onClick={onToggle}
+      onClick={() => onToggle(id)}
     >
       <span className="card__media">
         <CardImage src={image} alt={imageAlt} />
-        {badge != null && (
+        {badge !== undefined && (
           <span className={`card__badge${badgeTone ? ` badge--${badgeTone}` : ''}`}>{badge}</span>
         )}
         {banned && <span className="card__stamp">Banned</span>}
       </span>
       <span className="card__body">
         <span className="card__title">{title}</span>
-        {subtitle != null && <span className="card__subtitle">{subtitle}</span>}
+        {hasSubtitle && (
+          <span className={`card__subtitle${variant === 'item' ? ' cost' : ''}`}>
+            {icon !== undefined && <img className="hero-mini" src={icon} alt="" loading="lazy" />}
+            {subtitle}
+          </span>
+        )}
       </span>
     </button>
   );
-}
+});

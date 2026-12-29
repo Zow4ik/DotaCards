@@ -1,5 +1,4 @@
 import { useMemo, useState } from 'react';
-import { BannedTray } from '../components/BannedTray';
 import { BoardToolbar } from '../components/BoardToolbar';
 import { DotaCard } from '../components/DotaCard';
 import { EmptyState } from '../components/EmptyState';
@@ -23,7 +22,7 @@ const CATEGORY_BADGE: Record<'basic' | 'upgraded', string> = {
 };
 
 export function ItemsPage() {
-  const { banned, toggleBan, unban, clearBans } = useBans('items', ITEM_IDS);
+  const { banned, toggleBan, clearBans } = useBans('items', ITEM_IDS);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<CategoryFilter>('all');
 
@@ -35,14 +34,6 @@ export function ItemsPage() {
         (!q || item.name.toLowerCase().includes(q)),
     );
   }, [query, category]);
-
-  const bannedCards = useMemo(
-    () =>
-      items
-        .filter((item) => banned.has(item.key))
-        .map((item) => ({ id: item.key, title: item.name, image: imgUrl(item.img) })),
-    [banned],
-  );
 
   return (
     <div className="page">
@@ -67,26 +58,21 @@ export function ItemsPage() {
           />
         }
       />
-      <BannedTray items={bannedCards} onUnban={unban} onClear={clearBans} />
       {filtered.length > 0 ? (
         <div className="grid grid--dense">
           {filtered.map((item) => (
             <DotaCard
               key={item.key}
+              id={item.key}
               title={item.name}
-              subtitle={
-                <span className="cost">
-                  {item.cost.toLocaleString('en-US')}
-                  <span className="cost__unit">gold</span>
-                </span>
-              }
+              subtitle={`${item.cost.toLocaleString('en-US')} gold`}
               image={imgUrl(item.img)}
               imageAlt={item.name}
               variant="item"
               badge={CATEGORY_BADGE[item.category]}
               badgeTone={item.category}
               banned={banned.has(item.key)}
-              onToggle={() => toggleBan(item.key)}
+              onToggle={toggleBan}
             />
           ))}
         </div>
