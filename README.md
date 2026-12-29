@@ -31,6 +31,17 @@ npm run preview  # предпросмотр сборки
 
 Сборка статическая: `base: './'` + `HashRouter`, поэтому `dist/` можно положить на GitHub Pages, Vercel, Netlify или любой статический хостинг без настройки SPA-роутинга.
 
+## Деплой на GitHub Pages
+
+В репозитории лежит workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): каждый пуш в `main` (и ручной запуск из вкладки **Actions**) собирает проект и публикует `dist/` на GitHub Pages.
+
+Один раз в настройках репозитория:
+
+1. **Settings → Pages → Build and deployment → Source** — выбрать **GitHub Actions**.
+2. Запушить в `main` или вручную запустить workflow **Deploy to GitHub Pages** во вкладке **Actions**.
+
+Сайт откроется по адресу `https://zow4ik.github.io/DotaCards/`.
+
 ## Данные
 
 Датасеты лежат в `src/data/*.json` и собраны скриптами:
