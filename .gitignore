@@ -1,0 +1,11 @@
+node_modules
+.npm-cache
+.pnpm-store
+dist
+dist-ssr
+_rawdata
+*.local
+*.log
+.vite
+.idea
+.DS_Store
